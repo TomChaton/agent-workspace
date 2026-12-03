@@ -1,0 +1,11 @@
+# Imported repositories are their own git repositories.
+/repos/*
+!/repos/.gitkeep
+
+# Personal Claude Code settings and agent worktrees.
+.claude/settings.local.json
+.claude/worktrees/
+
+# IDE config files
+.idea
+*.iml

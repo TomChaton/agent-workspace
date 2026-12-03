@@ -1,0 +1,41 @@
+# <repo> architecture
+
+For agents. The system as it is now, in the present tense. No history, no
+plans, no "not yet". Reasons live in BRIEFING.md; this file says what exists.
+
+It is updated in the same branch as any change that alters what it describes.
+The README is the account for people. If the two disagree, say so: do not
+edit the README to match.
+
+## Purpose
+
+One or two sentences.
+
+## Stack
+
+Language and version, framework, datastore, test runner, linter.
+
+## Commands
+
+| To | Run |
+| --- | --- |
+| Install dependencies | |
+| Run the tests | |
+| Run the linter | |
+| Start it locally | |
+
+## Structure
+
+The directories that matter and what each holds.
+
+## Components
+
+Each component, what it is responsible for, and what it calls.
+
+## Data
+
+What is stored, where, and what owns each piece.
+
+## External interfaces
+
+What this exposes to others, and what it consumes from others.

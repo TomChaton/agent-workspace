@@ -1,0 +1,53 @@
+# <repo> briefing
+
+Decisions and the reasoning behind them. Why this component is the way it is,
+and not the other way.
+
+The code says what. Version control says when and who. Neither says why. This
+file is where the reasoning lives, so that a session starting with no memory
+neither re-argues a settled question nor quietly undoes it.
+
+## Rules for this file
+
+- It records decisions, never status. If a sentence would need editing because
+  somebody ran a pipeline, finished a deploy or fixed a bug, it does not
+  belong here.
+- No dates, ticket numbers, branch names or commit hashes. Provenance is
+  version control's job.
+- Write the lesson, not the incident.
+- It is updated in the same branch as the change that settles the decision.
+
+## What this is
+
+One paragraph: what the component does and who uses it.
+
+## Related repos
+
+Other repos this one depends on or is depended on by. Treat each as a
+contract: what it promises, not how it works inside.
+
+## Decisions
+
+### <A decision, stated as a fact about the system>
+
+What was decided, what the alternative was, and why the alternative lost.
+
+## Security model
+
+What this component trusts, what it does not, and what must never happen.
+
+## Development rules
+
+Conventions a contributor must follow that the code alone does not make
+obvious: how to run the checks, what a test must cover, what is forbidden.
+
+## Briefing gaps
+
+A transient list of sections that still need filling in by somebody with the
+code in front of them. Remove each item as it is filled, and remove this
+section, heading included, with the last one.
+
+- What this is
+- Related repos
+- Security model
+- Development rules
