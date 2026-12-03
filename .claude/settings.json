@@ -3,7 +3,6 @@
   "permissions": {
     "allow": [
       "Agent",
-      "Edit(/tickets/**)",
       "Edit(/repos/*/.claude/worktrees/**)",
       "Bash(git status *)",
       "Bash(git diff *)",
@@ -74,7 +73,8 @@
       "Bash(uv run mypy *)",
       "Bash(uv run pip-audit *)",
       "Bash(gitleaks *)",
-      "Bash(make check *)"
+      "Bash(make check *)",
+      "Edit(/tmp/**)"
     ],
     "ask": [
       "Edit(/repos/*/ARCHITECTURE.md)",
@@ -85,6 +85,7 @@
       "Bash(git -C * worktree remove *)",
       "Bash(git branch -d *)",
       "Bash(git branch -D *)",
+      "Bash(git -C * branch -d *)",
       "Bash(git -C * branch -d *)",
       "Bash(git -C * branch -D *)",
       "Bash(gh issue close *)"

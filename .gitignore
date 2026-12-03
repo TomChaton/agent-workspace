@@ -11,4 +11,4 @@
 *.iml
 
 # Scratch files for issue bodies.
-tickets/drafts/
+/tmp/

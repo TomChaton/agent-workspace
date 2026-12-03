@@ -12,7 +12,7 @@ neither re-argues a settled question nor quietly undoes it.
 - It records decisions, never status. If a sentence would need editing because
   somebody ran a pipeline, finished a deploy or fixed a bug, it does not
   belong here.
-- No dates, ticket numbers, branch names or commit hashes. Provenance is
+- No dates, issue numbers, branch names or commit hashes. Provenance is
   version control's job.
 - Write the lesson, not the incident.
 - It is updated in the same branch as the change that settles the decision.
