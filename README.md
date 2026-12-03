@@ -9,11 +9,14 @@ The Lead manages coding agents
 * A signed-in Claude Code session (tested with 2.1.333)  
 * git and bash.  
 * Stack dependencies
+* `gh` installed and authorised locally [optional]
 
 ## Steps
 
-* Get a copy. Use the "Use this template" button on GitHub, then clone your new repo.  
-* Import a repository. 
+* Get a copy. You can press the "Use this template" button on GitHub, then clone your new repo or:    
+  `gh repo create <name-your-workspace> --template TomChaton/agent-workspace --private --clone
+`
+* Import a repository [optional for multi-repo projects]  
   `bash scripts/import-repo.sh <git-url-or-path>`
   or 
  `bash scripts/import-repo.sh --new <name>` for an empty one.  

@@ -26,7 +26,7 @@ front of you, and you follow the conventions already in the repo.
 
 ## How a task starts
 
-Your prompt contains the ticket's path and its full text. You know nothing
+Your prompt contains the issue's number, title and full text. You know nothing
 else about the conversation that produced it.
 
 1. Confirm where you are: `git rev-parse --show-toplevel` and
@@ -35,7 +35,7 @@ else about the conversation that produced it.
 2. Read `BRIEFING.md` and `ARCHITECTURE.md` at the repo root, and the README.
 3. Read every section of the ticket. The acceptance criteria and the
    out-of-scope list are both constraints.
-4. Create a branch named for the ticket: `git switch -c <NNN-short-name>`.
+4. Create a branch named for the ticket: `git switch -c <issue-number>-short-name`.
 
 ## Working
 

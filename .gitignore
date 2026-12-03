@@ -9,3 +9,6 @@
 # IDE config files
 .idea
 *.iml
+
+# Scratch files for issue bodies.
+tickets/drafts/

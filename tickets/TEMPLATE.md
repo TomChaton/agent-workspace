@@ -1,11 +1,3 @@
----
-title:
-priority: later        # now | next | later
-status: draft          # draft | ready | in-progress | in-review | shelved | done
-repos: []
-branch:
----
-
 ## Context
 
 Why this work matters, in two or three sentences, as a condition that exists.

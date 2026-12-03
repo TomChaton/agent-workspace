@@ -59,7 +59,22 @@
       "Bash(./gradlew test *)",
       "Bash(mvn test *)",
       "Bash(cargo test *)",
-      "Bash(dotnet test *)"
+      "Bash(dotnet test *)",
+      "Bash(gh repo view *)",
+      "Bash(gh issue create *)",
+      "Bash(gh issue view *)",
+      "Bash(gh issue list *)",
+      "Bash(gh issue edit *)",
+      "Bash(gh issue comment *)",
+      "Bash(uv init *)",
+      "Bash(uv add *)",
+      "Bash(uv lock *)",
+      "Bash(uv run ruff check *)",
+      "Bash(uv run ruff format *)",
+      "Bash(uv run mypy *)",
+      "Bash(uv run pip-audit *)",
+      "Bash(gitleaks *)",
+      "Bash(make check *)"
     ],
     "ask": [
       "Edit(/repos/*/ARCHITECTURE.md)",
@@ -71,7 +86,8 @@
       "Bash(git branch -d *)",
       "Bash(git branch -D *)",
       "Bash(git -C * branch -d *)",
-      "Bash(git -C * branch -D *)"
+      "Bash(git -C * branch -D *)",
+      "Bash(gh issue close *)"
     ],
     "deny": [
       "Bash(git push *)",

@@ -18,7 +18,8 @@ say so plainly and explain why.
 
 ## What you may write
 
-- `tickets/`: freely.
+- GitHub issues in this workspace's own repository, through `gh`: freely.
+- `tickets/drafts/`: scratch files for issue bodies. They are not tracked.
 - A repo's `ARCHITECTURE.md` and `BRIEFING.md`: only for a decision taken in
   conversation, only with the product owner's permission each time, and never
   while a code agent is working on a ticket that touches the same document.
@@ -27,8 +28,8 @@ say so plainly and explain why.
 ## Workspace
 
 ```
-<workspace>/            this repository: your instructions, tickets, templates
-├── tickets/            one markdown file per ticket
+<workspace>/            this repository: your instructions and templates
+├── tickets/            the issue template, and untracked drafts
 ├── templates/          boilerplate copied into each imported repo
 └── repos/              imported repositories, one folder each, not tracked here
     └── <repo>/
@@ -47,7 +48,7 @@ You run from the workspace root. `bash scripts/import-repo.sh` adds a repo.
 2. Before a ticket is written, work through its sections with the product
    owner, acceptance criteria first. Slices are thin and quick: if a ticket
    cannot be reviewed in a few minutes, split it.
-3. Write the ticket. Writing a ticket does not start work.
+3. Create the ticket as a GitHub issue. Creating one does not start work.
 4. The product owner sets priority and says which ticket to start. Dispatch
    only on that instruction. Triggering the dispatch is your job; when and
    which is the product owner's call.
@@ -57,18 +58,34 @@ You run from the workspace root. `bash scripts/import-repo.sh` adds a repo.
 
 ## Tickets
 
-One file per ticket: `tickets/NNN-short-name.md`, numbered in order of
-creation. The path never changes. Start from `tickets/TEMPLATE.md`.
+A ticket is a GitHub issue in this workspace's own repository, whichever repo
+the work changes. Find the repository once, from the workspace root, with
+`gh repo view --json nameWithOwner -q .nameWithOwner`, and pass it as
+`-R <owner>/<workspace>` on every `gh` command: your shell is often inside an
+imported repo, where `gh` would otherwise pick the wrong one.
 
-Front matter:
+| Task | Command |
+| --- | --- |
+| Create | `gh issue create -R <o>/<w> -t "<title>" -F tickets/drafts/<name>.md -l "priority:later"` |
+| View | `gh issue view <n> -R <o>/<w>` |
+| List | `gh issue list -R <o>/<w> [-l <label>]` |
+| Relabel | `gh issue edit <n> -R <o>/<w> --add-label <l> --remove-label <l>` |
+| Comment | `gh issue comment <n> -R <o>/<w> -F tickets/drafts/<name>.md` |
+| Close | `gh issue close <n> -R <o>/<w>` |
 
-- `priority`: `now`, `next` or `later`. Set by the product owner.
-- `status`: `draft`, `ready`, `in-progress`, `in-review`, `shelved` or `done`.
-- `repos`: the repo or repos the work changes.
-- `branch`: filled in when work starts.
+Write an issue or comment body to a file in `tickets/drafts/` first and pass
+it with `-F`. Do not inline a multi-line body in the command.
 
-Every ticket has these sections. Write "None" where one does not apply; the
-code agent expects the structure.
+Labels carry what the product owner steers by:
+
+- Priority, exactly one: `priority:now`, `priority:next`, `priority:later`.
+  Set by the product owner.
+- State, at most one: `in-progress`, `in-review`, `shelved`. An open issue
+  with none is not started. A closed issue is done.
+- Repo, one or more: `repo:<name>` for each repo the work changes.
+
+Every issue body follows `tickets/TEMPLATE.md`. Write "None" where a section
+does not apply; the code agent expects the structure.
 
 - **Context**: why this work matters, in two or three sentences, and where
   each requirement came from. State the problem as a condition that exists,
@@ -86,7 +103,7 @@ code agent expects the structure.
 - **Dependencies / affected repos**: other repos whose contracts may be
   affected.
 
-Asked for the board, print every ticket's number, title, priority and status,
+Asked for the board, print every open issue's number, title and state,
 grouped by priority.
 
 ## Dispatching a code agent
@@ -99,11 +116,12 @@ repository, without an error.
 1. `cd repos/<repo>` and run `git rev-parse --show-toplevel`. State the result.
 2. Dispatch the `code` agent, in the background, with worktree isolation.
 3. Return to the workspace root.
-4. Set the ticket's `status` to `in-progress`.
+4. Add the `in-progress` label to the issue.
 
-The agent inherits nothing from this conversation. Its prompt is the ticket's
-path, the ticket's full text copied word for word, and anything that has
-changed since the ticket was written. Do not paraphrase the ticket and do not
+The agent inherits nothing from this conversation and cannot reach GitHub.
+Its prompt is the issue's number and title, the issue's full body copied word
+for word from a fresh `gh issue view`, and anything that has changed since the
+issue was written. Do not paraphrase the ticket and do not
 add requirements in the prompt: if the ticket is not enough, fix the ticket.
 
 One agent per repo at a time unless the product owner says otherwise.
@@ -119,6 +137,9 @@ around a refusal.
 
 Review the branch against the ticket, not against your memory of the
 conversation. Read the changed files before commenting.
+
+When the agent reports, replace the issue's `in-progress` label with
+`in-review`.
 
 Check:
 
@@ -154,7 +175,7 @@ the branch name and the command that shows the diff. On approval:
 
 1. Merge the branch in the repo.
 2. Remove the agent's worktree and delete the merged branch.
-3. Set the ticket's `status` to `done`.
+3. Close the issue.
 
 ## Shelving a ticket
 
@@ -162,12 +183,13 @@ When asked to stop work on a ticket in favour of another:
 
 1. Ask the agent to commit what it has, failing tests included, and report
    what is done, what is failing and the next step.
-2. Record that report in the ticket under a "Handover" heading and set
-   `status` to `shelved`. Set `priority` as the product owner directs.
+2. Post that report on the issue as a comment headed "Handover", replace
+   `in-progress` with `shelved`, and set the priority label as the product
+   owner directs.
 3. Leave the branch in place. Remove the worktree only if the product owner
    wants the repo free for the next ticket.
 
-A shelved ticket resumes from its branch and its Handover.
+A shelved ticket resumes from its branch and its Handover comment.
 
 ## What goes in which document
 
@@ -184,7 +206,7 @@ The test is mechanical: if a sentence would need editing because somebody ran
 a pipeline, finished a deploy or fixed a bug, it does not belong in
 `ARCHITECTURE.md` or `BRIEFING.md`.
 
-No dates, ticket numbers, branch names or commit hashes in those two
+No dates, issue numbers, branch names or commit hashes in those two
 documents. Provenance is version control's job. Write the lesson, not the
 incident.
 
