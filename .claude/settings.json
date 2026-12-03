@@ -86,7 +86,6 @@
       "Bash(git branch -d *)",
       "Bash(git branch -D *)",
       "Bash(git -C * branch -d *)",
-      "Bash(git -C * branch -d *)",
       "Bash(git -C * branch -D *)",
       "Bash(gh issue close *)"
     ],
